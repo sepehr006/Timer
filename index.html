@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Blue Timer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="timer-panel" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" data-i18n="eyebrow">تمرکز با زمان‌بندی دقیق</p>
+            <h1 id="app-title" data-i18n="title">تایمر آبی</h1>
+          </div>
+          <div class="language-toggle" role="group" aria-label="Language">
+            <button class="chip active" type="button" data-lang="fa">FA</button>
+            <button class="chip" type="button" data-lang="en">EN</button>
+          </div>
+        </header>
+
+        <div class="mode-toggle" role="tablist" aria-label="Timer mode">
+          <button class="mode-button" type="button" data-mode="countdown" role="tab" aria-selected="false" data-i18n="countdown">
+            شمارش معکوس
+          </button>
+          <button class="mode-button active" type="button" data-mode="stopwatch" role="tab" aria-selected="true" data-i18n="stopwatch">
+            کرنومتر
+          </button>
+          <button class="mode-button" type="button" data-mode="pomodoro" role="tab" aria-selected="false" data-i18n="pomodoro">
+            پومودورو
+          </button>
+        </div>
+
+        <div class="display-wrap" aria-live="polite">
+          <div class="status-pill" id="statusText" data-i18n="ready">آماده</div>
+          <output class="time-display" id="timeDisplay">00:00.0</output>
+        </div>
+
+        <section class="countdown-settings" id="countdownSettings" aria-label="Countdown settings">
+          <div class="input-grid">
+            <label>
+              <span data-i18n="minutes">دقیقه</span>
+              <input id="minutesInput" type="number" min="0" max="999" value="5" inputmode="numeric">
+            </label>
+            <label>
+              <span data-i18n="seconds">ثانیه</span>
+              <input id="secondsInput" type="number" min="0" max="59" value="0" inputmode="numeric">
+            </label>
+          </div>
+
+          <div class="preset-row" aria-label="Preset times">
+            <button type="button" class="preset-button" data-preset="60">1 <span data-i18n="minShort">دقیقه</span></button>
+            <button type="button" class="preset-button" data-preset="300">5 <span data-i18n="minShort">دقیقه</span></button>
+            <button type="button" class="preset-button" data-preset="600">10 <span data-i18n="minShort">دقیقه</span></button>
+            <button type="button" class="preset-button" data-preset="1500">25 <span data-i18n="minShort">دقیقه</span></button>
+          </div>
+        </section>
+
+        <section class="pomodoro-settings" id="pomodoroSettings" aria-label="Pomodoro settings" hidden>
+          <div class="pomodoro-info">
+            <div class="info-tile">
+              <span data-i18n="phase">مرحله</span>
+              <strong id="pomodoroPhaseText">تمرکز</strong>
+            </div>
+            <div class="info-tile">
+              <span data-i18n="round">دور</span>
+              <strong id="pomodoroRoundText">1/4</strong>
+            </div>
+          </div>
+
+          <div class="auto-toggle" role="group" aria-label="Pomodoro flow">
+            <button class="flow-button active" type="button" data-pomodoro-auto="false" aria-pressed="true" data-i18n="manualMode">دستی</button>
+            <button class="flow-button" type="button" data-pomodoro-auto="true" aria-pressed="false" data-i18n="autoMode">خودکار</button>
+          </div>
+        </section>
+
+        <div class="controls">
+          <button class="control-button primary" type="button" id="startPauseButton" data-i18n="start">شروع</button>
+          <button class="control-button secondary" type="button" id="resetButton" data-i18n="reset">ریست</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
